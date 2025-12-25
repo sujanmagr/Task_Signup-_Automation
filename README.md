@@ -1,141 +1,99 @@
-Automated Registration Flow – Selenium + PyTest
-📌 Project Overview
+# Automated Registration Flow  
+### Selenium WebDriver + PyTest | Page Object Model (POM)
 
-This project automates the multi-step user registration process for the Authorized Partner web application using Selenium WebDriver, PyTest, and the Page Object Model (POM) design pattern.
+---
 
-The automation covers:
+## 📌 Project Overview
 
-User setup and registration
+This project automates the **end-to-end multi-step user registration workflow** for the **Authorized Partner** web application using **Selenium WebDriver**, **PyTest**, and the **Page Object Model (POM)** design pattern.
 
-OTP verification using Guerrilla Mail
+The automation validates the complete registration journey, including **user setup**, **OTP verification**, **profile details**, **experience submission**, and **final document verification**, ensuring a stable and scalable test framework.
 
-Detail, experience, and verification steps
+---
 
-Dynamic test data generation
+## 🎯 Objectives
 
-🛠 Tech Stack
+- Automate the full registration process with minimal manual effort  
+- Validate multi-page navigation and form submissions  
+- Handle OTP-based verification dynamically  
+- Generate realistic and randomized test data  
+- Follow industry-standard automation architecture  
 
-Python 3
+---
 
-Selenium WebDriver
+## 🛠 Technology Stack
 
-PyTest
+- **Language:** Python 3  
+- **Automation:** Selenium WebDriver  
+- **Test Framework:** PyTest  
+- **Driver Management:** webdriver-manager  
+- **Design Pattern:** Page Object Model (POM)  
+- **Email OTP Service:** Guerrilla Mail API  
 
-webdriver-manager
+---
 
-Page Object Model (POM)
-
-Guerrilla Mail API (for OTP handling)
-
-📂 Project Structure
+## 📂 Project Structure
 project-root/
 │
 ├── pom/
-│   └── page/
-│       ├── setup_page.py
-│       ├── detail_page.py
-│       ├── experience_page.py
-│       └── verification_page.py
+│ └── page/
+│ ├── setup_page.py
+│ ├── detail_page.py
+│ ├── experience_page.py
+│ └── verification_page.py
 │
 ├── data/
-│   └── data_generator.py
+│ └── data_generator.py
 │
 ├── tests/
-│   └── test_registration.py
+│ └── test_registration.py
 │
 ├── requirements.txt
 └── README.md
 
-⚙️ Features
 
-Automated ChromeDriver setup using webdriver-manager
+---
 
-OTP retrieval from Guerrilla Mail inbox
+## ⚙️ Key Features
 
-Randomized test data generation for realistic testing
+- Automated ChromeDriver setup using `webdriver-manager`
+- OTP retrieval from Guerrilla Mail inbox
+- Dynamic test data generation for realistic execution
+- Modular and reusable POM-based architecture
+- End-to-end registration flow validation
 
-Modular and reusable POM-based architecture
+---
 
-End-to-end registration workflow validation
+## 🧪 Test Flow
 
-🧪 Test Flow
+1. **Browser Launch**
+   - Opens Google Chrome
+   - Navigates to the registration URL
 
-The automation script performs the following steps:
+2. **Setup Page**
+   - Enters first name, last name, email, phone number, and password
+   - Submits the registration form
 
-Launch Browser
+3. **OTP Verification**
+   - Waits for OTP delivery
+   - Fetches OTP from Guerrilla Mail
+   - Submits OTP for verification
 
-Opens Chrome
+4. **Detail Page**
+   - Fills personal and professional information
 
-Navigates to the registration URL
+5. **Experience Page**
+   - Enters experience-related details
 
-Setup Page
+6. **Verification Page**
+   - Uploads required documents
+   - Completes the registration process
 
-Fills first name, last name, email, phone, and password
+---
 
-Submits the form
+## 📧 OTP Handling
 
-OTP Verification
-
-Waits for OTP delivery
-
-Fetches OTP from Guerrilla Mail
-
-Enters OTP and submits
-
-Detail Page
-
-Fills full name, role, email, website, and address
-
-Experience Page
-
-Enters experience-related information
-
-Verification Page
-
-Uploads documents
-
-Completes registration
-
-📧 OTP Handling
-
-Uses Guerrilla Mail temporary email service
-
-OTP is fetched automatically using:
-
-get_otp_from_guerrillamail("email_prefix")
-
-
-Ensures minimal manual intervention during testing
-
-▶️ How to Run the Test
-1️⃣ Install Dependencies
-pip install -r requirements.txt
-
-2️⃣ Run Test with PyTest
-pytest tests/test_registration.py
-
-📌 Prerequisites
-
-Python installed and added to PATH
-
-Google Chrome browser
-
-Internet connection (for Guerrilla Mail & ChromeDriver)
-
-⚠️ Notes
-
-File upload path in the verification step must exist on your local system
-
-OTP email prefix must match the Guerrilla Mail inbox
-
-Hard waits (time.sleep) are used; explicit waits are recommended for scalability
-
-🚀 Future Improvements
-
-Replace static waits with WebDriverWait
-
-Add logging and reporting (Allure / HTML reports)
-
-Cross-browser testing
-
-CI/CD integration (GitHub Actions)
+- Uses **Guerrilla Mail** temporary email service
+- OTP is fetched automatically using:
+  ```python
+  get_otp_from_guerrillamail("email_prefix")
